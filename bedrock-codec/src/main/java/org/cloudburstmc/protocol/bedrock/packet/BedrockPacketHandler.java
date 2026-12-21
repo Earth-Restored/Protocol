@@ -935,4 +935,8 @@ public interface BedrockPacketHandler extends PacketHandler {
     default PacketSignal handle(GenoaEventFlatbufferPacket packet) {
         return PacketSignal.UNHANDLED;
     }
+
+    default PacketSignal handle(GenoaBannerMessagePacket packet) {
+        return PacketSignal.UNHANDLED;
+    }
 }

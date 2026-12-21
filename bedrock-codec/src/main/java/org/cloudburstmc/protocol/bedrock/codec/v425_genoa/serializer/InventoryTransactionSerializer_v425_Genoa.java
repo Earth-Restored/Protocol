@@ -15,8 +15,6 @@ public class InventoryTransactionSerializer_v425_Genoa extends InventoryTransact
 
     @Override
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, InventoryTransactionPacket packet) {
-        // TODO: Still not working, needs proper fixing
-
         InventoryTransactionType transactionType = packet.getTransactionType();
         VarInts.writeUnsignedInt(buffer, transactionType.ordinal());
 

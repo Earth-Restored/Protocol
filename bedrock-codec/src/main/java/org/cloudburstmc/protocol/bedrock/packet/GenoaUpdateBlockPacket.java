@@ -23,8 +23,9 @@ public class GenoaUpdateBlockPacket implements BedrockPacket {
     int runtimeId;
     int dataLayer;
 
-    public float Float1;
-    public boolean CheckForFloat;
+    private boolean hasBlockDamage;
+    private float blockDamage;
+    private boolean blockDamageFlag;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

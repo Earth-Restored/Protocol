@@ -9,8 +9,8 @@ import org.cloudburstmc.protocol.common.PacketSignal;
 @EqualsAndHashCode(doNotUseGetters = true)
 @ToString(doNotUseGetters = true)
 public class GenoaGuestPlayerJoinResponsePacket implements BedrockPacket {
-    public String stringVal; //Dont know what this is!
-    public boolean boolVal; //Dont know what this is either!
+    private String guestPlayerId;
+    private boolean allowed;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

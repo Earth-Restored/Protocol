@@ -13,11 +13,11 @@ public class GenoaItemBrokeNotificationSerializer_v425_Genoa implements BedrockP
 
     @Override
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaItemBrokeNotificationPacket packet) {
-        buffer.writeIntLE(packet.getUnsignedInt());
+        buffer.writeIntLE(packet.getHotbarSlot());
     }
 
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaItemBrokeNotificationPacket packet) {
-        packet.setUnsignedInt(buffer.readIntLE());
+        packet.setHotbarSlot(buffer.readIntLE());
     }
 }

@@ -14,15 +14,15 @@ public class GenoaNetworkOwnershipRequestSerializer_v425_Genoa implements Bedroc
 
     @Override
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaNetworkOwnershipRequestPacket packet) {
-        buffer.writeByte(packet.getByte1());
-        VarInts.writeUnsignedLong(buffer, packet.getUnsignedVarLong());
-        buffer.writeBoolean(packet.isB1());
+        buffer.writeByte(packet.getOwnershipType());
+        VarInts.writeUnsignedLong(buffer, packet.getRuntimeEntityId());
+        buffer.writeBoolean(packet.isTakeOwnership());
     }
 
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaNetworkOwnershipRequestPacket packet) {
-        packet.setByte1(buffer.readByte());
-        packet.setUnsignedVarLong(VarInts.readUnsignedLong(buffer));
-        packet.setB1(buffer.readBoolean());
+        packet.setOwnershipType(buffer.readByte());
+        packet.setRuntimeEntityId(VarInts.readUnsignedLong(buffer));
+        packet.setTakeOwnership(buffer.readBoolean());
     }
 }

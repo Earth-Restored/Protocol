@@ -14,8 +14,6 @@ import org.cloudburstmc.protocol.bedrock.packet.GenoaDisconnectIdPacket;
 public class GenoaDisconnectIdSerializer_v425_Genoa implements BedrockPacketSerializer<GenoaDisconnectIdPacket> {
     public static final GenoaDisconnectIdSerializer_v425_Genoa INSTANCE = new GenoaDisconnectIdSerializer_v425_Genoa();
 
-    // TODO: This packet is garbage, but this structure should parse it at least somewhat correctly.
-
     @Override
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaDisconnectIdPacket packet) {
         this.writeStreamIds(buffer, packet);
@@ -38,7 +36,7 @@ public class GenoaDisconnectIdSerializer_v425_Genoa implements BedrockPacketSeri
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaDisconnectIdPacket packet) {
         this.readStreamIds(buffer, packet);
 
-        helper.readArray(buffer, packet.getRewardSummary(), ByteBuf::readIntLE, this::readRewardSummaryItem);
+        helper.readArray(buffer, packet.getRewardSummary(), ByteBuf::readUnsignedIntLE, this::readRewardSummaryItem);
         helper.readArray(buffer, packet.getRewardedItems(), this::readRewardedItem);
 
         packet.setPlayerRuntimeId(buffer.readUnsignedIntLE());
@@ -81,10 +79,8 @@ public class GenoaDisconnectIdSerializer_v425_Genoa implements BedrockPacketSeri
     }
 
     protected void readStreamIds(ByteBuf buffer, GenoaDisconnectIdPacket packet) {
-        if (buffer.readBoolean()) {
-            packet.setBoostStreamVersion(buffer.readLongLE());
-        }
-
+        // Note: libgenoa.so only serializes 7 stream versions starting at buildplates (+0x10);
+        // boost (+0x00) is never written or read on the wire.
         if (buffer.readBoolean()) {
             packet.setBuildplatesStreamVersion(buffer.readLongLE());
         }
@@ -115,11 +111,6 @@ public class GenoaDisconnectIdSerializer_v425_Genoa implements BedrockPacketSeri
     }
 
     protected void writeStreamIds(ByteBuf buffer, GenoaDisconnectIdPacket packet) {
-        buffer.writeBoolean(packet.getBoostStreamVersion() != 0);
-        if (packet.getBoostStreamVersion() != 0) {
-            buffer.writeLongLE(packet.getBoostStreamVersion());
-        }
-
         buffer.writeBoolean(packet.getBuildplatesStreamVersion() != 0);
         if (packet.getBuildplatesStreamVersion() != 0) {
             buffer.writeLongLE(packet.getBuildplatesStreamVersion());

@@ -1,16 +1,20 @@
 package org.cloudburstmc.protocol.bedrock.packet;
 
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+import org.cloudburstmc.protocol.bedrock.data.GenoaMolangVariable;
 import org.cloudburstmc.protocol.common.PacketSignal;
+
+import java.util.List;
 
 @Data
 @EqualsAndHashCode(doNotUseGetters = true)
 @ToString(doNotUseGetters = true)
 public class GenoaSetActorMolangVariablesPacket implements BedrockPacket {
-    public long uint64;
-    public int u_varint;
+    private long uniqueEntityId;
+    private final List<GenoaMolangVariable> variables = new ObjectArrayList<>();
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

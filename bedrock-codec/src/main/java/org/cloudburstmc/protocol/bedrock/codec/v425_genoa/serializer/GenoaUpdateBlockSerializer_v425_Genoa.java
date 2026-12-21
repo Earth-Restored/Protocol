@@ -27,9 +27,9 @@ public class GenoaUpdateBlockSerializer_v425_Genoa implements BedrockPacketSeria
 
         VarInts.writeUnsignedInt(buffer, packet.getDataLayer()); // 44
 
-        if (packet.isCheckForFloat()) {
-            buffer.writeFloat(packet.getFloat1()); // 56
-            buffer.writeBoolean(true); // 60
+        if (packet.isHasBlockDamage()) {
+            buffer.writeFloatLE(packet.getBlockDamage());
+            buffer.writeBoolean(packet.isBlockDamageFlag());
         }
     }
 
@@ -49,13 +49,12 @@ public class GenoaUpdateBlockSerializer_v425_Genoa implements BedrockPacketSeria
 
         packet.setDataLayer(VarInts.readUnsignedInt(buffer));
 
-        if (buffer.readableBytes() != 0) {
-            float ftemp = buffer.readFloatLE();
-            boolean temp = buffer.readBoolean();
-            packet.setFloat1(ftemp);
-            packet.setCheckForFloat(temp);
+        if (buffer.isReadable()) {
+            packet.setHasBlockDamage(true);
+            packet.setBlockDamage(buffer.readFloatLE());
+            packet.setBlockDamageFlag(buffer.readBoolean());
         } else {
-            packet.setCheckForFloat(false);
+            packet.setHasBlockDamage(false);
         }
     }
 }

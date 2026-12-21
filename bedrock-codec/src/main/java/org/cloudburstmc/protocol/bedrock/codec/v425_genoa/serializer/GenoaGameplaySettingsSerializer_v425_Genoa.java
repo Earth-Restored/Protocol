@@ -15,7 +15,7 @@ public class GenoaGameplaySettingsSerializer_v425_Genoa implements BedrockPacket
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaGameplaySettingsPacket packet) {
         buffer.writeBoolean(packet.isMultiplePlayersOnline());
         if (packet.isMultiplePlayersOnline()) {
-            buffer.writeLong(packet.getOwnerRuntimeId());
+            buffer.writeLongLE(packet.getOwnerRuntimeId());
         }
     }
 
@@ -23,7 +23,7 @@ public class GenoaGameplaySettingsSerializer_v425_Genoa implements BedrockPacket
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaGameplaySettingsPacket packet) {
         packet.setMultiplePlayersOnline(buffer.readBoolean());
         if (packet.isMultiplePlayersOnline()) {
-            packet.setOwnerRuntimeId(buffer.readLong());
+            packet.setOwnerRuntimeId(buffer.readLongLE());
         }
     }
 }

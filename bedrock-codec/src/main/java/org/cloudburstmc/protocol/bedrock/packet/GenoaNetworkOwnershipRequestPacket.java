@@ -9,9 +9,9 @@ import org.cloudburstmc.protocol.common.PacketSignal;
 @EqualsAndHashCode(doNotUseGetters = true)
 @ToString(doNotUseGetters = true)
 public class GenoaNetworkOwnershipRequestPacket implements BedrockPacket {
-    public byte byte1;
-    public long UnsignedVarLong;
-    public boolean b1;
+    private byte ownershipType;
+    private long runtimeEntityId;
+    private boolean takeOwnership;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

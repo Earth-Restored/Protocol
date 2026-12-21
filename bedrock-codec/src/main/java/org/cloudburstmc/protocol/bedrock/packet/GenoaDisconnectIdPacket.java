@@ -16,7 +16,6 @@ import java.util.UUID;
 @EqualsAndHashCode(doNotUseGetters = true)
 @ToString(doNotUseGetters = true)
 public class GenoaDisconnectIdPacket implements BedrockPacket {
-    private long boostStreamVersion;
     private long buildplatesStreamVersion;
     private long challengesStreamVersion;
     private long profilesStreamVersion;
@@ -26,15 +25,25 @@ public class GenoaDisconnectIdPacket implements BedrockPacket {
     private long tokensStreamVersion;
 
     private List<GenoaRewardSummaryItem> rewardSummary = new ObjectArrayList<>();
+    /**
+     * Map-serialized list of mobs killed (UUID -> count) displayed on the AR end screen.
+     */
     private List<GenoaRewardedItem> rewardedItems = new ObjectArrayList<>();
 
-    private long playerRuntimeId; // Not sure
-    private List<UUID> rewardedTokens = new ObjectArrayList<>(); // Not sure
-    private List<String> brokenBlocks = new ObjectArrayList<>(); // Not sure
+    private long playerRuntimeId;
+    private List<UUID> rewardedTokens = new ObjectArrayList<>();
+    private List<String> brokenBlocks = new ObjectArrayList<>();
     private long uInt2;
+    /**
+     * Adventure chest item drop rewards displayed in {@code #adventure_chest_collection}.
+     */
     private List<GenoaBlockDropReward> blockDropRewards = new ObjectArrayList<>();
+    /**
+     * Adventure chest rarity ({@code 0} = Common, {@code 1} = Uncommon, {@code 2} = Rare,
+     * {@code 3} = Epic, {@code 4} = Legendary, {@code 6} = None).
+     */
     private int sInt1;
-    private boolean hasDied; // Not sure
+    private boolean hasDied;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

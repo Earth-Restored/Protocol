@@ -9,7 +9,7 @@ import org.cloudburstmc.protocol.common.PacketSignal;
 @EqualsAndHashCode(doNotUseGetters = true)
 @ToString(doNotUseGetters = true)
 public class GenoaItemBrokeNotificationPacket implements BedrockPacket {
-    public int UnsignedInt;
+    private int hotbarSlot;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

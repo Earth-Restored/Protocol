@@ -24,6 +24,11 @@ public class InventoryTransactionPacket implements BedrockPacket {
     private final List<InventoryActionData> actions = new ObjectArrayList<>();
     private InventoryTransactionType transactionType;
     private int actionType;
+    /**
+     * Genoa-specific unsigned byte field preceding {@code blockPosition} in ItemUseInventoryTransaction.
+     * Defaults to {@code 0xFF} (-1).
+     */
+    private int genoaItemUseFlag = 0xFF;
     private long runtimeEntityId;
     private Vector3i blockPosition;
     private int blockFace;

@@ -14,15 +14,15 @@ public class GenoaPersonaMobRequestSerializer_v425_Genoa implements BedrockPacke
 
     @Override
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaPersonaMobRequestPacket packet) {
-        VarInts.writeUnsignedLong(buffer, packet.getUnsignedLong1());
-        helper.writeString(buffer, packet.getS1());
-        helper.writeString(buffer, packet.getS2());
+        VarInts.writeUnsignedLong(buffer, packet.getUniqueEntityId());
+        helper.writeString(buffer, packet.getSkinId());
+        helper.writeString(buffer, packet.getSkinData());
     }
 
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaPersonaMobRequestPacket packet) {
-        packet.setUnsignedLong1(VarInts.readUnsignedLong(buffer));
-        packet.setS1(helper.readString(buffer));
-        packet.setS2(helper.readString(buffer));
+        packet.setUniqueEntityId(VarInts.readUnsignedLong(buffer));
+        packet.setSkinId(helper.readString(buffer));
+        packet.setSkinData(helper.readString(buffer));
     }
 }

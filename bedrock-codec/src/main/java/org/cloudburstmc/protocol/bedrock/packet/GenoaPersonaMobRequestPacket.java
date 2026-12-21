@@ -9,9 +9,9 @@ import org.cloudburstmc.protocol.common.PacketSignal;
 @EqualsAndHashCode(doNotUseGetters = true)
 @ToString(doNotUseGetters = true)
 public class GenoaPersonaMobRequestPacket implements BedrockPacket {
-    public long UnsignedLong1;
-    public String s1;
-    public String s2;
+    private long uniqueEntityId;
+    private String skinId;
+    private String skinData;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

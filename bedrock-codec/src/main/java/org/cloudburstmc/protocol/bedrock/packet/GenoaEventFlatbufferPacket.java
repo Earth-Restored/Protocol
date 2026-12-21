@@ -9,9 +9,7 @@ import org.cloudburstmc.protocol.common.PacketSignal;
 @EqualsAndHashCode(doNotUseGetters = true)
 @ToString(doNotUseGetters = true)
 public class GenoaEventFlatbufferPacket implements BedrockPacket {
-    //public AsciiString[] EventIds;
-    //public String playerId;
-    public byte[] ByteArr;
+    private byte[] data;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

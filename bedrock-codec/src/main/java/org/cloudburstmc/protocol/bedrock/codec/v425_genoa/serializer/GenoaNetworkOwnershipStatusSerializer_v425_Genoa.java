@@ -15,18 +15,18 @@ public class GenoaNetworkOwnershipStatusSerializer_v425_Genoa implements Bedrock
 
     @Override
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaNetworkOwnershipStatusPacket packet) {
-        helper.writeArray(buffer, packet.getArr(), (buf, help, pac) -> {
-            buf.writeByte(pac.getByte1());
-            VarInts.writeUnsignedLong(buf, pac.getUnsignedLong1());
+        helper.writeArray(buffer, packet.getStatuses(), ByteBuf::writeLongLE, (buf, codecHelper, status) -> {
+            buf.writeByte(status.getOwnershipStatus());
+            VarInts.writeUnsignedLong(buf, status.getRuntimeEntityId());
         });
     }
 
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaNetworkOwnershipStatusPacket packet) {
-        helper.readArray(buffer, packet.getArr(), (byteBuf, bedrockPacketHelper) -> {
-            byte Byte1 = buffer.readByte();
-            long UnsignedLong1 = VarInts.readUnsignedLong(buffer);
-            return new GenoaNetworkOwnershipStatus(Byte1, UnsignedLong1);
+        helper.readArray(buffer, packet.getStatuses(), ByteBuf::readLongLE, (buf, codecHelper) -> {
+            byte ownershipStatus = buf.readByte();
+            long runtimeEntityId = VarInts.readUnsignedLong(buf);
+            return new GenoaNetworkOwnershipStatus(ownershipStatus, runtimeEntityId);
         });
     }
 }

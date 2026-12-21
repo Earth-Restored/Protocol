@@ -16,26 +16,26 @@ public class GenoaItemAwardedNotificationSerializer_v425_Genoa implements Bedroc
 
     @Override
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaItemAwardedNotificationPacket packet) {
-        helper.writeString(buffer, packet.getString1());
-        helper.writeString(buffer, packet.getString2());
-        helper.writeString(buffer, packet.getString3());
-        helper.writeArray(buffer, packet.getArr(), (buf, help, pac) -> {
-            buffer.writeIntLE(pac.getRuntimeEntityId());
-            buffer.writeIntLE(pac.getAmount());
-            helper.writeUuid(buffer, pac.getCatalogItemUuid());
+        helper.writeString(buffer, packet.getTitle());
+        helper.writeString(buffer, packet.getIconPath());
+        helper.writeString(buffer, packet.getSoundEvent());
+        helper.writeArray(buffer, packet.getRewards(), ByteBuf::writeIntLE, (buf, codecHelper, reward) -> {
+            buf.writeIntLE((int) reward.getRewardType());
+            buf.writeIntLE(reward.getAmount());
+            codecHelper.writeUuid(buf, reward.getCatalogItemUuid());
         });
     }
 
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaItemAwardedNotificationPacket packet) {
-        packet.setString1(helper.readString(buffer));
-        packet.setString2(helper.readString(buffer));
-        packet.setString3(helper.readString(buffer));
-        helper.readArray(buffer, packet.getArr(), (buf, help) -> {
-            int UnsignedInt = buffer.readIntLE();
-            int SignedInt = buffer.readIntLE();
-            UUID Uuid = helper.readUuid(buffer);
-            return new GenoaItemAwardedNotification(UnsignedInt, SignedInt, Uuid);
+        packet.setTitle(helper.readString(buffer));
+        packet.setIconPath(helper.readString(buffer));
+        packet.setSoundEvent(helper.readString(buffer));
+        helper.readArray(buffer, packet.getRewards(), ByteBuf::readUnsignedIntLE, (buf, codecHelper) -> {
+            long rewardType = buf.readUnsignedIntLE();
+            int amount = buf.readIntLE();
+            UUID uuid = codecHelper.readUuid(buf);
+            return new GenoaItemAwardedNotification(rewardType, amount, uuid);
         });
     }
 }

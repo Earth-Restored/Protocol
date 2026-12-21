@@ -13,13 +13,13 @@ public class GenoaGuestPlayerJoinResponseSerializer_v425_Genoa implements Bedroc
 
     @Override
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaGuestPlayerJoinResponsePacket packet) {
-        helper.writeString(buffer, packet.getStringVal());
-        buffer.writeBoolean(packet.isBoolVal());
+        helper.writeString(buffer, packet.getGuestPlayerId());
+        buffer.writeBoolean(packet.isAllowed());
     }
 
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaGuestPlayerJoinResponsePacket packet) {
-        packet.setStringVal(helper.readString(buffer));
-        packet.setBoolVal(buffer.readBoolean());
+        packet.setGuestPlayerId(helper.readString(buffer));
+        packet.setAllowed(buffer.readBoolean());
     }
 }

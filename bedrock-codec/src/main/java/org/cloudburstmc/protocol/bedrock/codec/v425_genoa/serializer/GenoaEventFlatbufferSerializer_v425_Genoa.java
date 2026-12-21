@@ -13,13 +13,11 @@ public class GenoaEventFlatbufferSerializer_v425_Genoa implements BedrockPacketS
 
     @Override
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaEventFlatbufferPacket packet) {
-        // TODO: Array
-
-        //helper.writeByteArray(buffer,packet.getByteArr());
+        helper.writeByteArray(buffer, packet.getData());
     }
 
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaEventFlatbufferPacket packet) {
-        //packet.setByteArr(helper.readByteArray(buffer));
+        packet.setData(helper.readByteArray(buffer));
     }
 }

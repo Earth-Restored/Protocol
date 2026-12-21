@@ -13,21 +13,17 @@ public class GenoaPlayerHurtSerializer_v425_Genoa implements BedrockPacketSerial
 
     @Override
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaPlayerHurtPacket packet) {
-        buffer.writeIntLE(packet.getInt1());
-        buffer.writeIntLE(packet.getInt2());
-        buffer.writeFloatLE(packet.getFloat1());
-        buffer.writeFloatLE(packet.getFloat2());
-        buffer.writeFloatLE(packet.getFloat3());
-        buffer.writeFloatLE(packet.getFloat4());
+        buffer.writeIntLE(packet.getDamagingEntityType());
+        buffer.writeIntLE(packet.getDamageCause());
+        buffer.writeFloatLE(packet.getDamage());
+        helper.writeVector3f(buffer, packet.getAttackerPosition());
     }
 
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, GenoaPlayerHurtPacket packet) {
-        packet.setInt1(buffer.readIntLE());
-        packet.setInt2(buffer.readIntLE());
-        packet.setFloat1(buffer.readFloatLE());
-        packet.setFloat2(buffer.readFloatLE());
-        packet.setFloat3(buffer.readFloatLE());
-        packet.setFloat4(buffer.readFloatLE());
+        packet.setDamagingEntityType(buffer.readIntLE());
+        packet.setDamageCause(buffer.readIntLE());
+        packet.setDamage(buffer.readFloatLE());
+        packet.setAttackerPosition(helper.readVector3f(buffer));
     }
 }
