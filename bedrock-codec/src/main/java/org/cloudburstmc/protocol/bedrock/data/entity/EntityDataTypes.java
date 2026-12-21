@@ -266,4 +266,6 @@ public class EntityDataTypes {
     public static final EntityDataType<Vector3f> COLLISION_BOX = new EntityDataType<>(Vector3f.class, "COLLISION_BOX");
 
     public static final EntityDataType<Byte> GENOA_ENTITY_DATA = new EntityDataType<>(Byte.class, "GENOA_ENTITY_DATA");
+    public static final EntityDataType<String> GENOA_OWNER_PLAYFAB_ID = new EntityDataType<>(String.class, "GENOA_OWNER_PLAYFAB_ID");
+    public static final EntityDataType<String> GENOA_PERSONA_APPEARANCE = new EntityDataType<>(String.class, "GENOA_PERSONA_APPEARANCE");
 }

@@ -15,7 +15,9 @@ import org.cloudburstmc.protocol.bedrock.packet.*;
 
 public class Bedrock_v425_Genoa extends Bedrock_v361 {
     protected static final EntityDataTypeMap ENTITY_DATA = Bedrock_v361.ENTITY_DATA.toBuilder()
-            .insert(EntityDataTypes.GENOA_ENTITY_DATA, 82, EntityDataFormat.BYTE) // TODO: Find out what this is
+            .insert(EntityDataTypes.GENOA_ENTITY_DATA, 82, EntityDataFormat.BYTE)
+            .insert(EntityDataTypes.GENOA_OWNER_PLAYFAB_ID, 104, EntityDataFormat.STRING)
+            .insert(EntityDataTypes.GENOA_PERSONA_APPEARANCE, 105, EntityDataFormat.STRING)
             .build();
 
     public static final BedrockCodec CODEC = Bedrock_v361.CODEC.toBuilder()
