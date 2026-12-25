@@ -21,14 +21,14 @@ public class GenoaDisconnectIdSerializer_v425_Genoa implements BedrockPacketSeri
         helper.writeArray(buffer, packet.getRewardSummary(), ByteBuf::writeIntLE, this::writeRewardSummaryItem);
         helper.writeArray(buffer, packet.getRewardedItems(), this::writeRewardedItem);
 
-        buffer.writeIntLE((int) packet.getPlayerRuntimeId());
+        buffer.writeIntLE((int) packet.getMobsKilledXp());
         helper.writeArray(buffer, packet.getRewardedTokens(), helper::writeUuid);
         helper.writeArray(buffer, packet.getBrokenBlocks(), helper::writeString);
 
-        buffer.writeIntLE((int) packet.getUInt2());
+        buffer.writeIntLE((int) packet.getBoostBonusXp());
         helper.writeArray(buffer, packet.getBlockDropRewards(), this::writeBlockDropReward);
 
-        buffer.writeIntLE(packet.getSInt1());
+        buffer.writeIntLE(packet.getAdventureChestRarity());
         buffer.writeBoolean(packet.isHasDied());
     }
 
@@ -39,14 +39,14 @@ public class GenoaDisconnectIdSerializer_v425_Genoa implements BedrockPacketSeri
         helper.readArray(buffer, packet.getRewardSummary(), ByteBuf::readUnsignedIntLE, this::readRewardSummaryItem);
         helper.readArray(buffer, packet.getRewardedItems(), this::readRewardedItem);
 
-        packet.setPlayerRuntimeId(buffer.readUnsignedIntLE());
+        packet.setMobsKilledXp(buffer.readUnsignedIntLE());
         helper.readArray(buffer, packet.getRewardedTokens(), helper::readUuid);
         helper.readArray(buffer, packet.getBrokenBlocks(), helper::readString);
 
-        packet.setUInt2(buffer.readUnsignedIntLE());
+        packet.setBoostBonusXp(buffer.readUnsignedIntLE());
         helper.readArray(buffer, packet.getBlockDropRewards(), this::readBlockDropReward);
 
-        packet.setSInt1(buffer.readIntLE());
+        packet.setAdventureChestRarity(buffer.readIntLE());
         packet.setHasDied(buffer.readBoolean());
     }
 

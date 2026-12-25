@@ -30,19 +30,25 @@ public class GenoaDisconnectIdPacket implements BedrockPacket {
      */
     private List<GenoaRewardedItem> rewardedItems = new ObjectArrayList<>();
 
-    private long playerRuntimeId;
+    /**
+     * Total XP earned from mobs killed, displayed in {@code adventure.mobs_killed.title}.
+     */
+    private long mobsKilledXp;
     private List<UUID> rewardedTokens = new ObjectArrayList<>();
     private List<String> brokenBlocks = new ObjectArrayList<>();
-    private long uInt2;
+    /**
+     * Bonus XP earned from active boosts, displayed in {@code adventure.boosts_used.title}.
+     */
+    private long boostBonusXp;
     /**
      * Adventure chest item drop rewards displayed in {@code #adventure_chest_collection}.
      */
     private List<GenoaBlockDropReward> blockDropRewards = new ObjectArrayList<>();
     /**
      * Adventure chest rarity ({@code 0} = Common, {@code 1} = Uncommon, {@code 2} = Rare,
-     * {@code 3} = Epic, {@code 4} = Legendary, {@code 6} = None).
+     * {@code 3} = Epic, {@code 4} = Legendary, {@code 5} = OOBE, {@code 6} = None).
      */
-    private int sInt1;
+    private int adventureChestRarity;
     private boolean hasDied;
 
     @Override
