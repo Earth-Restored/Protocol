@@ -17,6 +17,7 @@ import org.cloudburstmc.netty.channel.TransportDisconnectReason;
 import org.cloudburstmc.netty.channel.raknet.config.RakChannelOption;
 import org.cloudburstmc.protocol.bedrock.codec.BedrockCodec;
 import org.cloudburstmc.protocol.bedrock.codec.BedrockCodecHelper;
+import org.cloudburstmc.protocol.bedrock.codec.v425_genoa.Bedrock_v425_Genoa;
 import org.cloudburstmc.protocol.bedrock.codec.v428.Bedrock_v428;
 import org.cloudburstmc.protocol.bedrock.data.PacketCompressionAlgorithm;
 import org.cloudburstmc.protocol.bedrock.netty.BedrockPacketWrapper;
@@ -129,7 +130,8 @@ public class BedrockPeer extends ChannelInboundHandlerAdapter {
         }
 
         int protocolVersion = this.getCodec().getProtocolVersion();
-        boolean useCtr = protocolVersion >= Bedrock_v428.CODEC.getProtocolVersion();
+        boolean useCtr = protocolVersion >= Bedrock_v428.CODEC.getProtocolVersion()
+                && protocolVersion != Bedrock_v425_Genoa.CODEC.getProtocolVersion();
 
         this.channel.pipeline().addAfter(FrameIdCodec.NAME, BedrockEncryptionEncoder.NAME,
                 new BedrockEncryptionEncoder(secretKey, EncryptionUtils.createCipher(useCtr, true, secretKey)));
@@ -147,7 +149,8 @@ public class BedrockPeer extends ChannelInboundHandlerAdapter {
     public void setCompression(CompressionStrategy strategy) {
         Objects.requireNonNull(strategy, "strategy");
 
-        boolean needsPrefix = this.getCodec().getProtocolVersion() >= 649; // TODO: do not hardcode
+        boolean needsPrefix = this.getCodec().getProtocolVersion() >= 649
+                && this.getCodec().getProtocolVersion() != Bedrock_v425_Genoa.CODEC.getProtocolVersion(); // TODO: do not hardcode
 
         ChannelHandler handler = this.channel.pipeline().get(CompressionCodec.NAME);
         if (handler == null) {
